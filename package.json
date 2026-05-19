@@ -1,0 +1,21 @@
+{
+  "name": "dom-benchmark-compassion",
+  "version": "1.0.0",
+  "description": "DOM benchmark comparison",
+  "scripts": {
+    "install:all": "npm install --prefix apps/react-todo && npm install --prefix apps/angular-todo && npm install --prefix apps/vue-todo && npm install --prefix apps/svelte-todo",
+    "start:all": "npx concurrently \"npm run dev:react\" \"npm run dev:angular\" \"npm run dev:vue\" \"npm run dev:svelte\"",
+    "build:all": "npm run build --prefix apps/react-todo && npm run build --prefix apps/angular-todo && npm run build --prefix apps/vue-todo && npm run build --prefix apps/svelte-todo",
+    "dev:react": "npm run dev --prefix apps/react-todo -- --port 3001",
+    "dev:angular": "NG_CLI_ANALYTICS=false npm run start --prefix apps/angular-todo -- --port 3002",
+    "dev:vue": "npm run dev --prefix apps/vue-todo -- --port 3003",
+    "dev:svelte": "npm run dev --prefix apps/svelte-todo -- --port 3004",
+    "build:react": "npm run build --prefix apps/react-todo",
+    "build:angular": "NG_CLI_ANALYTICS=false npm run build --prefix apps/angular-todo",
+    "build:vue": "npm run build --prefix apps/vue-todo",
+    "build:svelte": "npm run build --prefix apps/svelte-todo"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
