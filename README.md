@@ -13,4 +13,4 @@ The objective of this project is to benchmark and compare the performance of the
 
 ## Benchmark & Reflection
 
-Please refer to the `benchmark-and-reflection-report.md` file for detailed benchmark results and a reflection on the performance of each framework.
+Please refer to the `report/benchmark-and-reflection-report.md` file for detailed benchmark results and a reflection on the performance of each framework.
