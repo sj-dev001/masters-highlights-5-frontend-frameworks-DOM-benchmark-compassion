@@ -1,0 +1,50 @@
+<div class="app">
+  <h1>Angular Todo <span class="framework-badge">Angular</span></h1>
+
+  <div class="add-form">
+    <input [(ngModel)]="taskName" (keydown.enter)="addTask()" placeholder="Task name" />
+    <select [(ngModel)]="priority">
+      <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+    </select>
+    <button (click)="addTask()">Add</button>
+  </div>
+
+  <div class="task-count">Total tasks: {{ tasks.length }}</div>
+
+  <div class="task-list">
+    <div *ngFor="let task of tasks" class="task-item" [style.border-left-color]="priorityColors[task.priority]">
+      <ng-container *ngIf="editingId === task.id; else viewMode">
+        <input [(ngModel)]="editName" />
+        <select [(ngModel)]="editPriority">
+          <option *ngFor="let p of priorities" [value]="p">{{ p }}</option>
+        </select>
+        <button class="btn-save" (click)="saveEdit(task.id)">Save</button>
+        <button class="btn-cancel" (click)="editingId = null">Cancel</button>
+      </ng-container>
+      <ng-template #viewMode>
+        <span class="task-name">{{ task.name }}</span>
+        <span class="task-priority" [style.color]="priorityColors[task.priority]">{{ task.priority }}</span>
+        <button class="btn-edit" (click)="startEdit(task)">Edit</button>
+        <button class="btn-delete" (click)="deleteTask(task.id)">Delete</button>
+      </ng-template>
+    </div>
+  </div>
+
+  <div class="benchmark-section">
+    <h2>Benchmark</h2>
+    <div class="benchmark-buttons">
+      <button (click)="benchmarkRender(100)" [disabled]="running !== null">Render 100</button>
+      <button (click)="benchmarkRender(500)" [disabled]="running !== null">Render 500</button>
+      <button (click)="benchmarkRender(1000)" [disabled]="running !== null">Render 1000</button>
+      <button (click)="benchmarkUpdate(50)" [disabled]="running !== null || tasks.length < 50">Update 50</button>
+      <button (click)="benchmarkDelete(50)" [disabled]="running !== null || tasks.length < 50">Delete 50</button>
+      <button class="btn-clear" (click)="clearTasks()">Clear All</button>
+    </div>
+    <div *ngIf="running" class="benchmark-status">⏳ Running: {{ running }}...</div>
+    <div class="benchmark-results">
+      <div *ngFor="let item of benchmarkResults | keyvalue" class="result-item">
+        {{ item.key }}: <strong>{{ item.value }}ms</strong>
+      </div>
+    </div>
+  </div>
+</div>
